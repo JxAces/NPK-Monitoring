@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aquaponics</title>
+
+
+
+
+    <!-- include Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-app.js"></script>
+
+
+
+
+    <!-- include only the Firebase features as you need -->
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-database.js"></script>
+
+
+
+
+    <script>
+      // Replace with your app config object
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgNxXFS9Jg2j2nq4Po0VrwSoW017RXwq8",
+      authDomain: "lettuce-cultivation.firebaseapp.com",
+      databaseURL: "https://lettuce-cultivation-default-rtdb.firebaseio.com",
+      projectId: "lettuce-cultivation",
+      storageBucket: "lettuce-cultivation.firebasestorage.app",
+      messagingSenderId: "97560625685",
+      appId: "1:97560625685:web:4bd7ecdf0cb4e51856441c",
+      measurementId: "G-2KXHTBQ7C0"
+    };
+
+
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+
+      // Make auth and database references
+      const auth = firebase.auth();
+      const db = firebase.database();
+
+
+
+
+    </script>
+
+
+<!-- include highchartsjs to build the charts -->
+<script src="https://code.highcharts.com/stock/highstock.js"></script>
+<script src="https://code.highcharts.com/stock/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/stock/modules/accessibility.js"></script>
+ 
+
+    <!-- include highchartsjs to build the charts -->
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <!-- include to use jquery-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!--include icons from fontawesome-->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <!-- include Gauges Javascript library-->
+    <script src="https://cdn.rawgit.com/Mikhus/canvas-gauges/gh-pages/download/2.1.7/all/gauge.min.js"></script>
+    <!--reference for favicon-->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!--reference a stylesheet-->
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+
+
+
+  </head>
+
+
+
+
+  <body>
+
+
+
+
+
+
+    <!--LOGIN FORM-->
+    <form id="login-form" style="display: none;">
+      <div class="form-elements-container">
+        <label for="input-email"><b>Email</b></label>
+        <input type="text" placeholder="Enter Username" id="input-email" required>
+
+
+
+
+        <label for="input-password"><b>Password</b></label>
+        <input type="password" placeholder="Enter Password" id="input-password" required>
+
+
+
+
+        <button type="submit" id="login-button">Login</button>
+        <p id="error-message" style="color:red;"></p>
+      </div>
+    </form>
+
+
+
+
+
+
+
+
+    <!--CONTENT (SENSOR READINGS)-->
+    <div class="content-sign-in" id="content-sign-in" style="display: none;">
+
+
+
+   <!-- Navbar --> 
+   <div class="navbar">
+    <img src="logo1.png" alt="Logo" class="logo" />
+    <ul>
+        
+     
+      <ul class="nav-links">
+        <li><a href="about.html" class="about-button">MEET THE TEAM</a></li>
+      </ul>
+      
+     <!--AUTHENTICATION BAR (USER DETAILS/LOGOUT BUTTON)-->
+<div id="authentication-bar" style="display: none; font-size: 12px;">
+  <p>
+    <span id="user-details">USEREMAIL</span>
+    <a href="/" id="logout-link">(logout)</a>
+  </p>
+</div>
+
+    </ul>
+  </div>
+
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <img src="aquaponics.png" alt="Aquaponics Icon" />
+    <div class="welcome-text">
+      <h2>Welcome to Your Automated Farming Dashboard!</h2>
+      <p>
+        Here, you can easily monitor and manage your lettuce cultivation system. Keep track of important soil parameters like soil moisture, NPK nutrient levels (Nitrogen, Phosphorus, and Potassium), and Solenoid Valve function in one place. Real-time data visualization allows you to easily observe trends and make smart decisions to keep your system healthy.
+      </p>
+    </div>
+  </div>
+
+
+    <!--AUTHENTICATION BAR (USER DETAILS/LOGOUT BUTTON)-->
+    <div id="authentication-bar" style="display: none;">
+      <p><span id="authentication-status">User logged in</span>
+        <span id="user-details">USEREMAIL</span>
+        <a href="/" id="logout-link">(logout)</a>
+      </p>
+    </div>
+
+
+      <!--LAST UPDATE-->
+      <p><span class ="date-time">Last update: <span id="lastUpdate"></span></span></p>
+      <p>
+        Cards: <input type="checkbox" id="cards-checkbox" name="cards-checkbox" checked>
+        Charts: <input type="checkbox" id="charts-checkbox" name="charts-checkbox" checked>
+
+      </p>
+     
+      <div class="dashboard-container">
+        <!-- Left Side: Sensors -->
+        <div class="sensors-section">
+          <div id="cards-div">
+            <div class="sensor-cards">
+
+               <!-- Environmental Status Title -->
+               <h3>Environmental Status 🥬</h3>
+              <div class="sensors-container">
+                <!-- Temperature -->
+                <div class="sensor-cards">
+                  <p><i class="fas fa-tint" style="color:#059e8a;"></i> SOIL MOISTURE</p>
+                  <p><span class="reading"><span id="soil_moistures"></span></span></p>
+                </div>
+     
+                <!-- nitrogen -->
+                <div class="sensor-cards">
+                  <p><i class="fas fa-flask" style="color:#00add6;"></i> Nitrogen</p>
+                  <p><span class="reading"><span id="nitrogen"></span></span></p>
+                </div>
+     
+                <!-- phosphorus -->
+                <div class="sensor-cards">
+                  <p> <i class="fas fa-vial" style="color:#32a852;"></i> PHOSPHORUS </p>
+                  <p><span class="reading"> <span id="phosphorus"></span></span></p>
+                </div>
+     
+                <!-- potassium -->
+                <div class="sensor-cards">
+                  <p><i class="fa fa-thermometer-half" style="color:#e1e437;"></i> POTASSIUM</p>
+                  <p><span class="reading"><span id="potassium"></span></span></p>
+                </div>
+              </div>  
+            </div>
+          </div>
+        </div>
+<script>
+ 
+
+  function formatTime(feedTime) {
+    let [hours, minutes] = feedTime.split(":");
+    hours = parseInt(hours);
+    let amPm = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12 || 12;
+    return `${hours}:${minutes} ${amPm}`;
+  }
+
+  
+
+  function updateTableScroll() {
+    let tableContainer = document.querySelector(".schedule-table-container");
+    let tableBody = document.querySelector("#schedule-table tbody");
+    let rowCount = tableBody.rows.length;
+    
+    tableContainer.style.overflowY = rowCount > 3 ? "auto" : "hidden";
+    if (rowCount === 0) {
+      let emptyRow = tableBody.insertRow();
+      emptyRow.id = "empty-row";
+      let cell = emptyRow.insertCell(0);
+      cell.colSpan = 3;
+      cell.style.textAlign = "center";
+      cell.style.color = "gray";
+      
+    }
+  }
+
+
+</script>
+
+
+
+
+
+      </div>
+      
+  <div class="chart-grid" id="charts-div ">
+
+    <!--NITROGEN CHART-->
+    <div class="cards">
+      <div class="card">
+        <p><i class="fas fa-flask" style="color:#ff7f50;"></i> NITROGEN (N) CHART</p>
+        <div id="chart-N" class="chart-container"></div>
+      </div>
+    </div>
+
+    <!--PHOSPHORUS CHART-->
+    <div class="cards">
+      <div class="card">
+        <p><i class="fas fa-flask" style="color:#32a852;"></i> PHOSPHORUS (P) CHART</p>
+        <div id="chart-P" class="chart-container"></div>
+      </div>
+    </div>
+
+    <!--POTASSIUM CHART-->
+    <div class="cards">
+      <div class="card">
+        <p><i class="fas fa-flask" style="color:#e1a437;"></i> POTASSIUM (K) CHART</p>
+        <div id="chart-K" class="chart-container"></div>
+      </div>
+    </div>
+
+    <!--SOIL MOISTURE CHART-->
+    <div class="cards">
+      <div class="card">
+        <p><i class="fas fa-tint" style="color:#00add6;"></i> SOIL MOISTURE CHART</p>
+        <div id="chart-Moisture" class="chart-container"></div>
+      </div>
+    </div>
+
+    <!--BUTTONS-->
+    <div class="button-container">
+      <button id="view-data-button">View all data</button>
+      <button id="hide-data-button" style="display:none;">Hide data</button>
+      <button id="delete-button" class="deletebtn">Delete data</button>
+    </div>
+
+    <!--DELETE MODAL-->
+    <div id="delete-modal" class="modal" style="display:none">
+      <span onclick="document.getElementById('delete-modal').style.display='none'" class="close" title="Close Modal">×</span>
+      <form id="delete-data-form" class="modal-content" action="/">
+        <div class="container">
+          <h1>Delete Data</h1>
+          <p>Are you sure you want to delete all NPK + Moisture data?</p>
+          <div class="clearfix">
+            <button type="button" onclick="document.getElementById('delete-modal').style.display='none'" class="cancelbtn">Cancel</button>
+            <button type="submit" onclick="document.getElementById('delete-modal').style.display='none'" class="deletebtn">Delete</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!--TABLE-->
+    <div class="cards">
+      <div class="card" id="table-container" style="display:none;">
+        <table id="readings-table">
+          <tr id="theader">
+            <th>Timestamp</th>
+            <th>N</th>
+            <th>P</th>
+            <th>K</th>
+            <th>Moisture (%)</th>
+          </tr>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p><button id="load-data" style="display:none;">More results...</button></p>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+    <!--INCLUDE JS FILES-->
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/charts-definition.js"></script>
+    <script src="scripts/index.js"></script>
+    <script src="scripts/asd.js"></script>
+
+
+
+
+  </body>
+
+
+
+
+</html>

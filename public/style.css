@@ -1,0 +1,873 @@
+
+
+html {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+   display: inline-block;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+body {
+    margin: 0;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+.topnav {
+    overflow: hidden;
+    background-color: #d6efd8 ;
+    color: #3e6606;
+    font-size: 0.9rem;
+    padding: 3px;
+}
+
+
+
+
+
+
+#authentication-bar {
+    padding: 0;
+    font-size: 10px;
+    font-weight: normal;
+    border-radius: 0;
+    display: inline;
+    color: #000;
+    margin-top: -10px;
+    margin-bottom:-25px;
+    margin-right: -30px;
+  }
+  
+  
+  
+
+
+
+
+
+
+
+#user-details {
+    color: cadetblue;
+    border: 2px solid cadetblue; /* Adds a border */
+    border-radius: 15px; /* Creates the curved edges */
+    padding: 10px; /* Adds space inside the box */
+    background-color: #f0f8ff; /* Optional: Light background color */
+}
+
+
+
+
+
+
+
+
+.content {
+    padding: 20px;
+}
+
+
+
+
+
+
+
+
+.card {
+    background-color: white;
+    box-shadow: 2px 2px 12px 1px rgba(140,140,140,.5);
+    padding: 5%;
+}
+
+
+
+
+
+
+
+
+.cards {
+    max-width: 650px;
+    margin: 0;
+    margin-bottom: 10px;
+    display: grid;
+    grid-gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 2fr));
+    justify-content: start; /* Aligns the grid to the left */
+}
+
+
+
+
+
+
+
+
+
+
+.reading {
+    color: #193036;
+}
+
+
+
+
+
+
+
+
+.date-time{
+    font-size: 0.8rem;
+    color: #1282A2;
+}
+
+
+
+
+
+
+
+
+button {
+    background-color: #049faa;
+    color: white;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    display: inline-block; /* Prevents full width */
+}
+
+
+button:hover {
+   opacity: 0.8;
+}
+.deletebtn{
+    background-color: #c52c2c;
+}
+
+
+
+
+
+
+.button-container {
+    display: flex;
+    justify-content: flex-start; /* Align to the left by default */
+    margin-top: 10px;
+    margin-left: 230px; /* Works for larger screens */
+}
+
+
+/* Center the button on mobile screens */
+@media screen and (max-width: 768px) {
+    .button-container {
+        justify-content: center; /* Centers button on mobile */
+        margin-left: 0; /* Remove fixed margin */
+    }
+}
+
+
+#charts-div {
+    text-align: left; /* Aligns content to the left */
+    margin-left: 30px; /* Adjust value to move it further left */
+    margin-top: -420px;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+
+.form-elements-container{
+    padding: 16px;
+    width: 250px;
+    margin: 0 auto;
+}
+
+
+.form-elements-container input,
+.form-elements-container textarea {
+    width: 250px;
+    padding: 16px;
+    border-radius: 10px; /* Adds curved edges */
+    border: 1px solid #ccc;
+    outline: none;
+    margin: 0 auto;
+}
+
+
+.form-elements-container input::placeholder,
+.form-elements-container textarea::placeholder {
+    color: gray;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+
+
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 charts per row */
+  grid-gap: 20px;
+  margin-bottom: 20px;
+}
+
+
+
+input[type=text], input[type=password] {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+table {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+}  
+tr, td {
+    padding: 0.25rem;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2
+}
+tr:hover {
+    background-color: #ddd;
+}
+th {
+    position: sticky;
+    top: 0;
+    background-color: #50b8b4;
+    color: white;
+}
+
+
+
+
+
+
+
+
+/* The Modal (background) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: #474e5d;
+    padding-top: 50px;
+}
+ 
+/* Modal Content/Box */
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+}
+ 
+/* Style the horizontal ruler */
+hr {
+    border: 1px solid #f1f1f1;
+    margin-bottom: 25px;
+}
+
+
+
+
+
+
+
+
+/* The Modal Close Button (x) */
+.close {
+    position: absolute;
+    right: 35px;
+    top: 15px;
+    font-size: 40px;
+    font-weight: bold;
+    color: #f1f1f1;
+}
+
+
+
+
+
+
+
+
+.close:hover,
+.close:focus {
+    color: #f44336;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* Clear floats */
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+
+
+
+
+
+
+
+/* Change styles for cancel button and delete button on extra small screens */
+@media screen and (max-width: 300px) {
+    .cancelbtn, .deletebtn {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+  /* Sensor Cards Container */
+.sensors-container {
+    width: 100%; /* Adjust as needed   */
+    display: grid;
+  
+   grid-template-columns: repeat(3, 1fr); /*  3 columns in the first row */
+    gap: 15px;  /*Space between cards */
+   margin-left: 0;  /* Align to the left */
+   }
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Force the last two cards to the second row */
+  .sensors-container .sensor-card:nth-child(4),
+  .sensors-container .sensor-card:nth-child(5) {
+    grid-column: span 1; /* Makes them stay in the second row */
+  }
+ 
+  /* Sensor Cards */
+  .sensor-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+
+
+
+
+
+
+
+   /* Sensor Cards */
+   .sensor-cards {
+    background: whitef;
+    width: 90%;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+
+
+
+
+
+
+
+  .fish-feeder-container {
+    width: 48%;  
+    background: #fff8dc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.fish-feeder-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+
+
+
+
+
+
+
+.fish-feeder-container th, .fish-feeder-container td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+.fish-feeder-container th {
+    background-color: #82b76c;
+    color: white;
+}
+
+
+/* Add different colors for each column */
+.fish-feeder-container td:nth-child(1) { /* Time Column */
+    background-color:  white;
+}
+
+
+.fish-feeder-container td:nth-child(2) { /* Status Column */
+    background-color: white;
+}
+
+
+.fish-feeder-container td:nth-child(3) { /* Action Column */
+    background-color:  white;
+}
+
+
+
+
+
+
+
+
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
+
+
+
+
+.dashboard-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px;
+    
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+
+
+
+
+
+
+.sensors-section {
+    width: 100%; /* Takes 60% of the space */
+}
+
+
+
+
+
+
+
+
+.fish-feeder-container {
+    width: 55%; /* Takes 35% of the space */
+    height: 85vh; /* Full height of the viewport */
+    background: #d6efd8 ;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+
+
+
+/* Ensure sensor cards layout is maintained */
+.sensors-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+
+
+
+
+
+
+
+.sensor-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+
+
+
+ /* FISH FEEDING */
+.schedule-table-container {
+    max-height: 200px; /* Ensures scrolling only when needed */
+    overflow-y: auto;
+    border: 1px solid black;
+    padding: 5px;
+    display: block;
+  }
+
+
+  #schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+
+  #schedule-table th, #schedule-table td {
+    border: 1px solid gray;
+    padding: 10px;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+
+  #schedule-table thead {
+    position: sticky;
+    top: 0;
+    background-color: black;
+    color: white;
+    z-index: 2;
+  }
+
+
+  /* Ensure headers are always visible */
+  .schedule-table-container thead th {
+    background: black;
+    color: white;
+  }
+
+
+  /* Fix delete button spacing */
+  .delete-button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: block;
+    margin: auto;
+  }
+
+
+
+
+
+
+
+
+/*  TRY */
+
+
+
+
+.fish-feeder-container {
+    margin-bottom: 20px;
+}
+
+
+.fish-feeder-container {
+    width: 50%;
+}
+
+
+
+
+.sensors-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    
+}
+
+
+@media screen and (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column; /* Stack elements vertically */
+        align-items: center;
+    }
+
+    .fish-feeder-container, #charts-div {
+        width: 100%; /* Para full width sa mobile */
+        margin: 0; /* Remove extra margins */
+    }
+
+    #charts-div {
+        text-align: center; /* Align center sa mobile */
+        margin-top: 10px; /* Adjust space */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* These classes change only the text color, not the background */
+
+
+.low {
+    color: red;  /* Red for low values */
+  }
+ 
+  .high {
+    color: orange;  /* Orange for high values */
+  }
+ 
+  .optimal {
+    color: green;  /* Green for optimal values */
+  }
+ 
+  .error {
+    color: gray;  /* Gray for invalid values (NaN, null, or undefined) */
+  }
+ 
+  /* Class to target only the text color inside <td> without affecting the background */
+  .text {
+    color: inherit; /* Ensure default text color is used unless modified by a class like 'low', 'high', etc. */
+  }
+ 
+ 
+/* Meet the team */
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+  }
+
+  /* Navbar */
+  .navbar {
+    background-color: #4c8c4a;
+    border-radius: 15px;
+    padding: 15px 40px;
+    margin: 30px auto 0;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-top: 10px;
+  }
+
+  .navbar img.logo {
+    height: 55px;
+    width: 55px;
+    object-fit: cover;
+    border-radius: 100%;
+  }
+  
+
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar li {
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .navbar li:hover {
+    text-decoration: underline;
+  }
+
+  .nav-button {
+    background-color: #246b45;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+    font-size: 14px;
+    display: inline-block;
+  }
+  
+  .nav-button:hover {
+    background-color: #2e8b57;
+  }
+  
+
+  /* Welcome Section */
+  .welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 10%;
+  }
+
+  .welcome-section img {
+    width: 180px;
+    margin-right: 40px;
+  }
+
+  .welcome-text h2 {
+    color: #2196f3;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .welcome-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 600px;
+ /* Meet the team */
+
+ 
+  }
+
+  .about-button {
+    background-color: #246b45;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 5px; /* Try 10px or less */
+    transition: background 0.3s;
+    display: block; /* Force it to take vertical margin space */
+    margin-left: -20px;
+  }
+  
+
+.about-button:hover {
+ 
+  background-color: #2e8b57;
+}
+
